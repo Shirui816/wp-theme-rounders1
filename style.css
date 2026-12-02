@@ -3,641 +3,923 @@ Theme Name: rounders1
 Theme URI: https://blog.shirui.me
 Author: Nox
 Author URI: https://blog.shirui.me/
-Version: 1.0.0
+Description: Authentic Blogger Rounders theme refactored with modern pure CSS (zero Bootstrap, zero jQuery, zero GIF assets).
+Version: 2.0.0
 License URI: https://opensource.org/licenses/BSD-3-Clause
 */
 
-body {
-    background: #aba !important;
-    margin: 0;
-    margin-left: calc(100vw - 100%) !important;
-    text-align: center;
-    line-height: 1.5em;
-    font: x-small Trebuchet MS, Verdana, Arial, Sans-serif;
-    color: #333333;
-    font-size/* */: /**/small;
-    font-size: /**/small;
+/* Variables & Base
+----------------------------------------------- */
+:root {
+    --page-bg: #aba;
+    --main-bg: #ffffff;
+    --main-border: #8899AA;
+    --main-text: #333333;
+    --post-title: #333333;
+    --date-header: #335577;
+    --dotted-border: #bbbbbb;
+    --post-footer-bg: #ddeedd;
+
+    --link-color: #225588;
+    --visited-link: #666666;
+
+    --cap-bg: #445566;
+    --cap-text: #ffffff;
+
+    --top-side-bg: #ccddcc;
+    --top-side-title: #223344;
+    --top-side-text: #334455;
+
+    --radius: 6px;
+    --font-stack: 'Trebuchet MS', Verdana, Arial, sans-serif;
 }
 
+*, *::before, *::after {
+    box-sizing: border-box;
+}
 
+html {
+    scrollbar-gutter: stable;
+}
 
-#outer-wrapper {
-	/*width:1840px;*/
-	margin:0 auto;
-	text-align:left;
-	font: normal normal 100% 'Trebuchet MS',Verdana,Arial,Sans-serif;
+body {
+    background: var(--page-bg);
+    margin: 0;
+    color: var(--main-text);
+    font: normal normal 13.5px/1.55 var(--font-stack);
+    -webkit-text-size-adjust: 100%;
+}
+
+.clear {
+    clear: both;
 }
 
 /* Links
 ----------------------------------------------- */
 a:link {
-    color: #225588;
-    -o-transition: .3s;
-    -ms-transition: .3s;
-    -moz-transition: .3s;
-    -webkit-transition: .3s;
-/* ...and now for the proper property */
-    transition: .3s;
+    color: var(--link-color);
+    transition: color 0.25s ease, background-color 0.25s ease;
 }
 
 a:visited {
-    color: #666666;
+    color: var(--visited-link);
 }
 
 a:hover {
-    color: #666666;
+    color: var(--visited-link);
 }
 
 a img {
     border-width: 0;
 }
 
-/* Blog Header
--------------------------------------------------*/
-#header-wrapper {
-    background: #445566;
-    border-style: solid;
-    border-width: 3px;
-    border-radius: 5px;
-    border-color: #445566;
-    margin-top: 22px;
-    margin-right: 0;
-    margin-bottom: 17px;
-    margin-left: 0;
-    padding-top: 8px;
-    padding-right: 0;
-    padding-bottom: 0;
-    padding-left: 0;
-    color: #ffffff;
-    font-size: 10pt;
+/* Page Structure (Classic Narrow Rounders: 485px + 15px + 240px = 740px)
+----------------------------------------------- */
+#outer-wrapper {
+    width: 100%;
+    max-width: 768px; /* 740px inner + 14px * 2 horizontal padding */
+    margin: 0 auto;
+    padding: 20px 14px 20px;
+    text-align: left;
 }
-#header {
-    padding:0 15px 8px;
+
+#content-wrapper {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 240px;
+    gap: 15px;
+    align-items: start;
+    margin: 15px 0;
+}
+
+#main-wrapper {
+    min-width: 0;
+    background: var(--main-bg);
+    border: 3px solid var(--main-border);
+    border-radius: var(--radius);
+    padding: 10px 0 12px;
+    color: var(--main-text);
+    overflow-wrap: break-word;
+}
+
+#sidebar-wrapper {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    font-size: 97%;
+    line-height: 1.5;
+    overflow-wrap: break-word;
+}
+
+/* Blog Header (Cap)
+----------------------------------------------- */
+#header-wrapper {
+    background: var(--cap-bg);
+    border-radius: var(--radius);
+    padding: 10px 15px 12px;
+    color: var(--cap-text);
 }
 
 #header h1 {
     margin: 0;
-    padding: 10px 30px 0px;
-    line-height: 1.2em;
-    font: normal bold 200% 'Trebuchet MS',Verdana,Arial,Sans-serif;
+    padding: 8px 25px 0;
+    line-height: 1.2;
+    font: normal bold 200% var(--font-stack);
 }
 
 #header a,
 #header a:visited {
     text-decoration: none;
-    color: #ffffff;
+    color: var(--cap-text);
 }
 
 #header .description {
     margin: 0;
-    padding: 5px 30px 10px;
-    line-height: 1.5em;
-    font: normal normal 100% 'Trebuchet MS',Verdana,Arial,Sans-serif;
+    padding: 5px 25px 6px;
+    line-height: 1.5;
+    font: normal normal 100% var(--font-stack);
 }
 
-/* Blog Articles
---------------------------------------------------*/
-#articles {
-    width: 100%;
-    float: left;
-    margin: 0px 0 10px;
-    padding: 10px 0 10px;
-    color: #333333;
-    line-height: 1.5em;
-    word-wrap: break-word;
-    /* fix for long text breaking sidebar float in IE */
-    overflow: hidden;
-    /* fix for long non-text content breaking IE sidebar float */
-    background: #FFFFFF;
-    border-style: solid;
-    border-width: 3px;
-    border-radius: 5px;
-    border-color: #8899AA;
-    font-size: 13px;
-}
-
-/* Posts
+/* Posts (Authentic Rounders Crosshair Dotted Box)
 ----------------------------------------------- */
 h2.date-header {
-    margin-top: 0;
-    margin-right: 28px;
-    margin-bottom: 0;
-    margin-left: 43px;
+    margin: 0 28px 0 43px;
     font-size: 85%;
-    line-height: 2em;
+    line-height: 2;
     text-transform: uppercase;
-    letter-spacing: .2em;
-    color: #335577;
+    letter-spacing: 0.2em;
+    color: var(--date-header);
 }
 
 .post {
-    margin: .3em 0 25px;
+    margin: 0.3em 0 25px;
     padding: 0 13px;
-    border: 1px dotted #bbbbbb;
-    border-width: 1px 0;
-    min-height: 161px;
+    border-top: 1px dotted var(--dotted-border);
+    border-bottom: 1px dotted var(--dotted-border);
 }
 
-
-h1.wp-block-heading {
-	/*padding-left: 29px;*/
-    color: #333333;
-    font: normal bold 100% 'Trebuchet MS',Verdana,Arial,Sans-serif;	
+.post.post-empty {
+    border: none;
+    margin: 10px 0 18px;
 }
 
-h2.wp-block-heading {
-	padding-left: 5px;
-    color: #333333;
-    font: normal bold 100% 'Trebuchet MS',Verdana,Arial,Sans-serif;	
+.notice-box {
+    background: #eef2ee;
+    border: 1px dotted var(--main-border);
+    border-radius: 4px;
+    padding: 16px 14px;
+    text-align: center;
+    color: var(--main-text);
 }
-
-h3.wp-block-heading {
-	padding-left: 10px;
-    color: #333333;
-    font: normal bold 100% 'Trebuchet MS',Verdana,Arial,Sans-serif;	
-}
-
-h4.wp-block-heading {
-	padding-left: 15px;
-    color: #333333;
-    font: normal bold 100% 'Trebuchet MS',Verdana,Arial,Sans-serif;	
-}
-
-h5.wp-block-heading {
-	padding-left: 20px;
-    color: #333333;
-    font: normal bold 100% 'Trebuchet MS',Verdana,Arial,Sans-serif;	
-}
-
-h6.wp-block-heading {
-	padding-left: 25px;
-    color: #333333;
-    font: normal bold 100% 'Trebuchet MS',Verdana,Arial,Sans-serif;	
-}
-
 
 h3.post-header-h3 {
+    position: relative;
     margin: 0;
-    line-height: 1.5em;
-    /*background: url("//www2.blogblog.com/rounders/icon_arrow.gif") no-repeat 10px .5em;*/
+    line-height: 1.45;
     display: block;
-    border: 1px dotted #bbbbbb;
+    border: 1px dotted var(--dotted-border);
     border-width: 0 1px 1px;
-    padding-top: 2px;
-    padding-right: 14px;
-    padding-bottom: 2px;
-    padding-left: 29px;
-    color: #333333;
-    font: normal bold 135% 'Trebuchet MS',Verdana,Arial,Sans-serif;
+    padding: 4px 14px 4px 29px;
+    color: var(--post-title);
+    font: normal bold 135% var(--font-stack);
 }
 
-.post-header-h3 a, .post-header-h3 a:visited {
+h3.post-header-h3::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: 0.55em;
+    width: 11px;
+    height: 11px;
+    background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 1.5L9 6l-6 4.5z' fill='%238899aa'/%3E%3C/svg%3E");
+}
+
+.post-header-h3 a,
+.post-header-h3 a:visited {
     text-decoration: none;
-    color: #333333;
+    color: var(--post-title);
 }
 
-
-a.title-link:hover {
-    background-color: #bbbbbb;
-    color: #333333;
-}
-
-.post-body {
-    border: 1px dotted #bbbbbb;
-    border-width: 0 1px 1px;
-    border-bottom-color: #ffffff;
-    padding-top: 10px;
-    padding-right: 14px;
-    padding-bottom: 1px;
-    padding-left: 29px;
-}
-
-html>body .post-body {
-    border-bottom-width: 0;
+.post-header-h3 a:hover {
+    color: var(--link-color);
 }
 
 .post-body {
-    margin: 0 0 .75em;
+    border: 1px dotted var(--dotted-border);
+    border-width: 0 1px;
+    padding: 10px 14px 8px 29px;
+    margin: 0;
+    overflow-wrap: break-word;
+}
+
+.post-body p {
+    margin: 0 0 0.85em;
 }
 
 .post-body blockquote {
-    line-height: 1.3em;
+    margin: 0.75em 0;
+    border-top: 1px dotted var(--dotted-border);
+    border-bottom: 1px dotted var(--dotted-border);
+    padding: 5px 15px;
+    color: var(--date-header);
+    line-height: 1.4;
 }
 
-.post-footer {
-    background: #ded;
-    margin: 0;
-    padding-top: 2px;
-    padding-right: 14px;
-    padding-bottom: 2px;
-    padding-left: 29px;
-    border: 1px dotted #bbbbbb;
-    border-width: 1px;
-    font-size: 100%;
-    line-height: 1.5em;
-    color: #666;
+.post-body blockquote p {
+    margin: 0.5em 0;
 }
-/*
-The first line of the post footer might only have floated text, so we need to give it a height.
-The height comes from the post-footer line-height
-*/
-.post-footer-line-1 {
-    min-height: 1.5em;
-    _height: 1.5em;
+
+/* WordPress Block Headings inside Post Body */
+.post-body h1.wp-block-heading,
+.post-body h2.wp-block-heading,
+.post-body h3.wp-block-heading,
+.post-body h4.wp-block-heading,
+.post-body h5.wp-block-heading,
+.post-body h6.wp-block-heading {
+    color: var(--main-text);
+    font-family: var(--font-stack);
+    font-weight: bold;
+    line-height: 1.4;
+    margin: 1em 0 0.5em;
+}
+
+.post-body h1.wp-block-heading { font-size: 130%; }
+.post-body h2.wp-block-heading { font-size: 120%; padding-left: 4px; }
+.post-body h3.wp-block-heading { font-size: 112%; padding-left: 8px; }
+.post-body h4.wp-block-heading { font-size: 105%; padding-left: 12px; }
+.post-body h5.wp-block-heading { font-size: 100%; padding-left: 16px; }
+.post-body h6.wp-block-heading { font-size: 95%; padding-left: 20px; }
+
+/* Images, Gutenberg Blocks, Prism Code & MathJax Safeguards */
+.post img,
+.post figure.wp-block-image img {
+    max-width: 100%;
+    height: auto;
+    margin: 0 0 5px;
+    padding: 4px;
+    border: 1px solid var(--dotted-border);
+}
+
+.wp-block-image {
+    margin: 0.75em auto;
+    text-align: center;
+}
+
+.wp-block-image figcaption {
+    text-align: center;
+    font-size: 90%;
+    color: #666;
+    margin-top: 4px;
+}
+
+.post-body iframe,
+.post-body video {
+    max-width: 100%;
+}
+
+.post-body pre {
+    max-width: 100%;
+    overflow-x: auto;
+    border-radius: 3px;
+    font-size: 12.5px;
+}
+
+.post-body mjx-container[display="true"] {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 4px 0;
+}
+
+.post-body table {
+    max-width: 100%;
+    border-collapse: collapse;
+    display: block;
+    overflow-x: auto;
+}
+
+.post-body table td,
+.post-body table th {
+    border: 1px dotted var(--dotted-border);
+    padding: 4px 8px;
+}
+
+/* Post Footer
+----------------------------------------------- */
+.post-footer {
+    background: var(--post-footer-bg);
+    margin: 0;
+    padding: 4px 14px 4px 29px;
+    border: 1px dotted var(--dotted-border);
+    border-bottom-width: 0;
+    font-size: 94%;
+    line-height: 1.5;
+    color: #555555;
 }
 
 .post-footer p {
     margin: 0;
 }
 
-html>body .post-footer {
-    border-bottom-color: transparent;
+.post-footer-line-1 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 10px;
 }
 
-.uncustomized-post-template .post-footer {
-    text-align: right;
+.post-meta-left {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0 4px;
 }
 
-.uncustomized-post-template .post-author,
-.uncustomized-post-template .post-timestamp {
-    display: block;
-    float: left;
-    text-align: left;
-    margin-right: 4px;
+.post-comment-link {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.post-footer-line-2 {
+    margin-top: 2px;
 }
 
 .post-footer a {
-    color: #258;
+    color: var(--link-color);
 }
 
 .post-footer a:hover {
-    color: #666;
+    color: var(--visited-link);
 }
 
+/* Inline SVG Icons: Comment Bubble & Logged-in Edit Pencil */
 a.comment-link {
-/* IE5.0/Win doesn't apply padding to inline elements,
-so we hide these two declarations from it */
-/* background:url("//www.blogblog.com/rounders/icon_comment_left.gif") no-repeat left 45%; */
-padding-left:14px;
-}
-html>body a.comment-link {
-/* Respecified, for IE5/Mac's benefit */
-    /*background: url("//www.blogblog.com/rounders/icon_comment_left.gif") no-repeat left 45%;*/
-    padding-left: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
 }
 
-.post img, table.tr-caption-container {
-    margin-top: 0;
-    margin-right: 0;
-    margin-bottom: 5px;
-    margin-left: 0;
-    padding: 4px;
-    border: 1px solid #bbbbbb;
+a.comment-link:hover {
+    text-decoration: underline;
 }
 
-.tr-caption-container img {
-    border: none;
-    margin: 0;
-    padding: 0;
+a.comment-link::before {
+    content: "";
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23335577'%3E%3Cpath d='M2 2h12a1 1 0 0 1 1 1v7.5a1 1 0 0 1-1 1H6.2L3 14.5v-3H2a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z'/%3E%3C/svg%3E");
 }
 
-blockquote {
-    margin: .75em 0;
-    border: 1px dotted #bbbbbb;
-    border-width: 1px 0;
-    padding: 5px 15px;
-    color: #335577;
+a.post-edit-link,
+a.comment-edit-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 92%;
+    text-decoration: none;
+    color: var(--date-header);
 }
 
-.post blockquote p {
-    margin: .5em 0;
+a.post-edit-link:hover,
+a.comment-edit-link:hover {
+    text-decoration: underline;
+    color: var(--link-color);
 }
 
+a.post-edit-link::before,
+a.comment-edit-link::before {
+    content: "";
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23335577'%3E%3Cpath d='M12.1 1.9a1.5 1.5 0 0 1 2.1 2.1l-8.9 8.9-3.2.8.8-3.2 9.2-8.6zm-.7 2.1L4.2 11.2l-.4 1.4 1.4-.4 7.2-7.2-1-1z'/%3E%3C/svg%3E");
+}
+
+/* Blog Pager & Feeds
+----------------------------------------------- */
 #blog-pager {
-    text-align: center;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 13px;
+    font-size: 95%;
 }
 
 #blog-pager-newer-link {
-	float: left;
-	margin-left: 13px;
+    justify-self: start;
 }
+
+#blog-pager .home-link {
+    justify-self: center;
+}
+
 #blog-pager-older-link {
-	float: right;
-	margin-right: 13px;
+    justify-self: end;
 }
 
-.nav-previous {
-	float: right;
-	margin-right: 13px;
-	margin-top: 5px;
+#blog-pager.single-pager {
+    display: block;
+    padding: 8px 13px 2px;
 }
 
-.nav-next {
-	float: left;
-	margin-left: 13px;
-	margin-top: 5px;
+.post-navigation .nav-links {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Keep Newer on left, Older on right (matching Rounders convention) */
+.post-navigation .nav-next {
+    order: 1;
+}
+
+.post-navigation .nav-previous {
+    order: 2;
+    margin-left: auto;
 }
 
 .feed-links {
-    clear: both;
-    line-height: 2.5em;
-    margin-left: 13px;
+    line-height: 2.2;
+    padding: 0 13px;
+    font-size: 92%;
 }
 
-/* Footer
+/* Comments (WordPress Structure Preserved)
 ----------------------------------------------- */
+#comments {
+    margin: -25px 13px 10px;
+    border: 1px dotted var(--dotted-border);
+    border-width: 0 1px 1px;
+    padding: 20px 0 15px;
+}
 
-#footer-wrap {
-	background:#445566;
-	border-style: solid;
-	border-width: 3px;
-	border-radius: 5px;
-	border-color: #445566;
-	clear:both;
-	margin: 10px 0 10px 0;
-	color: #ffffff;
+#comments h4,
+#comments .comment-reply-title {
+    margin: 0 0 10px;
+    padding: 0 14px 4px 29px;
+    border-bottom: 1px dotted var(--dotted-border);
+    font-size: 115%;
+    line-height: 1.4;
+    color: var(--post-title);
 }
-#footer {
-	font-size: 12px;
-	padding:10px 10px;
+
+#comments .comment-reply-title {
+    padding-left: 0;
+    border-bottom: none;
+    margin-top: 8px;
 }
-#footer hr {display:none;}
-#footer p {margin:0; text-align: center}
-#footer a {color:#ffffff;}
-#footer .widget-content {
-	margin:0;
+
+#comments .comments-block {
+    list-style: none;
+    margin: 0 14px 12px 14px;
+    padding: 0;
+    font-size: 13.5px;
 }
-/* Profile
+
+#comments .comments-block ol.children {
+    list-style: none;
+    margin: 8px 0 0 18px;
+    padding: 0 0 0 10px;
+    border-left: 1px dotted var(--dotted-border);
+}
+
+#comments li.comment,
+#comments li.pingback {
+    list-style: none;
+    margin-bottom: 14px;
+}
+
+.comment-body {
+    margin: 0 0 0.75em;
+    padding: 6px 0 6px 6px;
+}
+
+.comment-body p {
+    margin: 0 0 0.5em;
+}
+
+.comment-author {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 4px;
+    padding-left: 18px;
+    position: relative;
+    font-weight: bold;
+}
+
+.comment-author::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12px;
+    height: 12px;
+    background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23335577'%3E%3Cpath d='M2 2h12a1 1 0 0 1 1 1v7.5a1 1 0 0 1-1 1H6.2L3 14.5v-3H2a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z'/%3E%3C/svg%3E");
+}
+
+.comment-author .avatar {
+    border: 1px solid var(--dotted-border);
+    padding: 2px;
+    background: #fff;
+    border-radius: 2px;
+}
+
+.comment-author .fn {
+    font-style: normal;
+}
+
+.comment-author .says {
+    font-weight: normal;
+    color: #666;
+}
+
+.comment-meta {
+    font-size: 86%;
+    margin: 0 0 6px 18px;
+    color: #666;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.comment-meta a {
+    color: #666;
+    text-decoration: none;
+}
+
+.comment-meta a:hover {
+    text-decoration: underline;
+}
+
+.comment-body > p,
+.comment-body > pre,
+.comment-body > blockquote,
+.comment-body > .reply {
+    margin-left: 18px;
+}
+
+.comment-body .reply {
+    font-size: 88%;
+    margin-top: 4px;
+}
+
+.comments-divider {
+    border: none;
+    border-top: 1px dotted var(--dotted-border);
+    margin: 12px 14px;
+}
+
+.comment-navigation {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 14px;
+    font-size: 92%;
+}
+
+/* WordPress Comment Form (Clean Pure CSS Replacement for Bootstrap Form) */
+.comment-footer {
+    margin: 0;
+    padding: 4px 16px 6px 24px;
+}
+
+.comment-syntax-hint {
+    font-size: 90%;
+    color: #555;
+    background: #f5f7f5;
+    border: 1px dotted var(--dotted-border);
+    border-radius: 3px;
+    padding: 6px 10px;
+    margin: 0 0 12px;
+    line-height: 1.45;
+}
+
+.comment-form {
+    padding: 0;
+}
+
+.comment-notes,
+.logged-in-as {
+    font-size: 90%;
+    color: #555;
+    margin: 0 0 10px;
+}
+
+.comment-form-row {
+    display: grid;
+    grid-template-columns: 78px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.comment-field-label {
+    font-size: 94%;
+    color: var(--main-text);
+}
+
+.comment-field-label .required {
+    color: #b33;
+}
+
+.comment-input,
+.comment-textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 95%;
+    color: var(--main-text);
+    background: #ffffff;
+    border: 1px solid #aeb8c2;
+    border-radius: 3px;
+    padding: 5px 8px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.comment-input {
+    max-width: 260px;
+}
+
+.comment-textarea {
+    display: block;
+    margin-top: 4px;
+    resize: vertical;
+    min-height: 120px;
+}
+
+.comment-input:focus,
+.comment-textarea:focus {
+    outline: none;
+    border-color: var(--cap-bg);
+    box-shadow: 0 0 0 2px rgba(68, 85, 102, 0.16);
+}
+
+.comment-form-comment {
+    margin: 10px 0;
+}
+
+.comment-textarea-label {
+    display: block;
+    font-size: 94%;
+    margin-bottom: 4px;
+}
+
+.comment-form-cookies-consent {
+    margin: 8px 0 12px;
+    font-size: 92%;
+}
+
+.comment-form-cookies-consent label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.comment-submit {
+    display: inline-block;
+    padding: 5px 14px;
+    font: inherit;
+    font-size: 92%;
+    color: #ffffff;
+    background: #5c6b78;
+    border: 1px solid #445566;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.comment-submit:hover {
+    background: var(--cap-bg);
+}
+
+/* Sidebar Cards (Single-Layer Direct Styling)
 ----------------------------------------------- */
-.profile-img {
-	float: left;
-	margin-top: 5px;
-	margin-right: 5px;
-	margin-bottom: 5px;
-	margin-left: 0;
-	border: 4px solid #334455;
-}
-
-.profile-datablock {
-	margin-top: 0;
-	margin-right: 15px;
-	margin-bottom: .5em;
-	margin-left: 0;
-	padding-top: 8px;
-}
-
-
-.profile-textblock {
-	clear: both;
-	margin: 0;
-}
-
-#main {
-	font-size: 97%;
-	line-height: 1.5em;
-}
-
-.sidebar .clear, .main .widget .clear {
-	clear: both;
-}
-.profile-name-link{background:no-repeat left top;box-sizing:border-box;display:inline-block;max-width:100%;min-height:20px;padding-left:20px}
-
-#sidebartop-wrap {
-	background: #ccddcc;
-	border-style: solid;
-	border-width: 3px;
-	border-radius: 5px;
-	border-color: #ccddcc;
-	margin: 0px 0px 10px;
-	/*padding: 15px 5px 10px;*/
-	color: #334455;
-	font-size:14px;
-	height: 160px;
-}
-
-
 #sidebartop {
-	padding-top: 15px;
-	padding-left: 15px;
-	padding-right: 10px;
-	padding-bottom: 10px;
-	font-size: 14px;
+    background: var(--top-side-bg);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    color: var(--top-side-text);
 }
 
-#sidebartop h2 {
-	line-height: 1.5em;
-	color: #223344;
-	border-bottom: 1px dotted #223344;
-	margin-bottom: 0.5em;
-	font: normal bold 100% 'Trebuchet MS',Verdana,Arial,Sans-serif;
+#sidebartop h2,
+#sidebartop h3 {
+    line-height: 1.5;
+    color: var(--top-side-title);
+    border-bottom: 1px dotted var(--top-side-title);
+    margin: 0 0 0.5em;
+    padding: 0 0 0.2em;
+    font: normal bold 100% var(--font-stack);
 }
 
-#sidebartop a {
-	color: #225588;
-}
-
-#sidebartop a:hover {
-	color: #225588;
-}
-
+#sidebartop a,
+#sidebartop a:hover,
 #sidebartop a:visited {
-	color: #225588;
+    color: var(--link-color);
 }
 
-/* Sidebar Boxes
------------------------------------------------ */
+#sidebarbottom {
+    background: var(--main-bg);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    color: var(--main-text);
+}
+
+#sidebarbottom h2,
+#sidebarbottom h3,
+#sidebarbottom .wp-block-search__label {
+    display: block;
+    color: var(--post-title);
+    border-bottom: 1px dotted var(--post-title);
+    margin: 0 0 0.4em;
+    padding: 0 0 0.2em;
+    line-height: 1.5;
+    font: normal bold 100% var(--font-stack);
+}
+
 .sidebar .widget {
-    margin: .5em 13px 1.25em;
-    padding: 0 0px;
+    margin: 0 0 1.35em;
+    padding: 0;
+}
+
+.sidebar .widget:last-child {
+    margin-bottom: 0;
 }
 
 .widget-content {
-    margin-top: 0.5em;
-}
-
-.widget_search {
-	font: normal bold 100% 'Trebuchet MS', Verdana, Arial,Sans-serif;
-}
-
-#sidebarbottom-wrap {
-	background:#ffffff;
-	border-style: solid;
-	border-width: 3px;
-	border-radius: 5px;
-	border-color: #ffffff;
-	margin:0px 0 15px;
-	padding:10px 0 0;
-	color: #333333;
-}
-
-
-#sidebarbottom {
-    padding: 0 0 8px;
-    font-size: 14px;
-}
-
-
-.sidebar h2 {
-    margin: 0;
-    padding: 0 0 .2em;
-    line-height: 1.5em;
-    font: normal bold 100% 'Trebuchet MS',Verdana,Arial,Sans-serif;
-}
-
-.sidebar h3 {
-	color: #333333;
-	border-bottom: 1px dotted #333333;
-	font: normal bold 100% 'Trebuchet MS', Verdana, Arial,Sans-serif;
-	line-height: 1.5em;
-	padding: 0 0 .2em;
-	margin:0;
-}
-
-#sidebarbottom label {
-	color: #333333;
-        border-bottom: 1px dotted #333333;
-        font: normal bold 100% 'Trebuchet MS', Verdana, Arial,Sans-serif;
-        line-height: 1.5em;
-        padding: 0 0 .2em;
-        margin:0;
-}
-.wp-block-search__inside-wrapper {
-	margin-top:5px;
+    margin-top: 0.45em;
 }
 
 .sidebar ul {
     list-style: none;
-    margin: 0 0 1.25em;
+    margin: 0 0 0.9em;
     padding: 0;
 }
 
 .sidebar ul li {
-    /*background: url("//www2.blogblog.com/rounders/icon_arrow_sm.gif") no-repeat 2px .25em;*/
-    margin: 0;
-    padding-top: 0;
-    padding-right: 0;
-    padding-bottom: 3px;
-    padding-left: 16px;
-    margin-bottom: 3px;
-    border-bottom: 1px dotted #bbbbbb;
-    line-height: 1.4em;
+    position: relative;
+    margin: 0 0 3px;
+    padding: 0 0 3px 15px;
+    border-bottom: 1px dotted var(--dotted-border);
+    line-height: 1.45;
+}
+
+.sidebar ul li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 0.42em;
+    width: 8px;
+    height: 8px;
+    background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2.5 1.5L7.5 5l-5 3.5z' fill='%238899aa'/%3E%3C/svg%3E");
 }
 
 .sidebar p {
-    margin: 0 0 .6em;
+    margin: 0 0 0.6em;
 }
 
-#sidebar h2 {
-    color: #333333;
-    border-bottom: 1px dotted #333333;
+/* WordPress Search Widget (Classic & Block) */
+.wp-block-search__inside-wrapper,
+.searchform > div {
+    display: flex;
+    gap: 5px;
+    margin-top: 6px;
 }
 
-/* Comments
+.wp-block-search__input,
+.searchform input[type="text"],
+.searchform input[type="search"] {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 4px 6px;
+    border: 1px solid var(--dotted-border);
+    border-radius: 3px;
+    font: inherit;
+    font-size: 94%;
+}
+
+.wp-block-search__button,
+.searchform input[type="submit"] {
+    flex: 0 0 auto;
+    padding: 4px 9px;
+    border: 1px solid var(--cap-bg);
+    border-radius: 3px;
+    background: var(--cap-bg);
+    color: var(--cap-text);
+    cursor: pointer;
+    font: inherit;
+    font-size: 92%;
+}
+
+/* Profile Widget */
+.profile-img {
+    float: left;
+    margin: 4px 8px 6px 0;
+    border: 4px solid var(--top-side-text);
+    max-width: 80px;
+    height: auto;
+}
+
+.profile-datablock {
+    margin: 0 0 0.5em;
+    padding-top: 4px;
+}
+
+.profile-name-link {
+    background: no-repeat left center;
+    display: inline-block;
+    max-width: 100%;
+    min-height: 20px;
+    padding-left: 20px;
+    font-weight: bold;
+}
+
+.profile-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: bold;
+    margin-top: 4px;
+}
+
+.profile-link::before {
+    content: "";
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23223344'%3E%3Ccircle cx='8' cy='5' r='3'/%3E%3Cpath d='M2 14c0-3.3 2.7-5 6-5s6 1.7 6 5H2z'/%3E%3C/svg%3E");
+}
+
+/* Footer (Cap)
 ----------------------------------------------- */
-#comments {
-	margin: -25px 13px 0;
-	border: 1px dotted #bbbbbb;
-	border-width: 0 1px 1px;
-	padding-top: 20px;
-	padding-right: 0;
-	padding-bottom: 15px;
-	padding-left: 0;
+#footer-wrapper {
+    background: var(--cap-bg);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    color: var(--cap-text);
 }
 
-#comments h4 {
-	margin: 0 0 10px;
-	padding-top: 0;
-	padding-right: 14px;
-	padding-bottom: 2px;
-	padding-left: 29px;
-	border-bottom: 1px dotted #bbbbbb;
-	font-size: 120%;
-	line-height: 1.4em;
-	color: #333333;
+#footer {
+    font-size: 12px;
 }
 
-#comments h3 {
-	margin: 0 0 10px;
-	padding-top: 0;
-	padding-right: 14px;
-	padding-bottom: 2px;
-	padding-left: 15px;
-	border-bottom: 1px dotted #bbbbbb;
-	font-size: 120%;
-	line-height: 1.4em;
-	color: #333333;
+#footer p {
+    margin: 0;
+    text-align: center;
 }
 
-#comments .comment-reply-title {
-	margin: 0 0 10px;
-	padding-top: 0;
-	padding-right: 14px;
-	padding-bottom: 2px;
-	padding-left: 29px;
-	font-size: 120%;
-	line-height: 1.4em;
+#footer a {
+    color: var(--cap-text);
 }
 
-#comments .comments-block {
-	margin-top: 0;
-	margin-right: 5px;
-	margin-bottom: 0;
-	margin-left: 0px;
-	font-size: 14px;
-	overflow: auto;
+/* Back to Top (Pure CSS Transition + Inline SVG Arrow)
+----------------------------------------------- */
+#back2Top {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    width: 84px;
+    height: 26px;
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    cursor: pointer;
+    position: fixed;
+    bottom: 40px;
+    right: 6%;
+    background-color: #dddddd;
+    color: #555555;
+    font-size: 12px;
+    text-decoration: none;
+    border-radius: 3px;
+    border: 2px double #333333;
+    transition: opacity 0.25s ease, visibility 0.25s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
-.comment-author {
-	/*background: url("//www.blogblog.com/rounders/icon_comment_left.gif") no-repeat 2px .3em;*/
-	margin: .5em 0;
-	padding-top: 0;
-	padding-right: 0;
-	padding-bottom: 0;
-	padding-left: 20px;
-	font-weight: bold;
+#back2Top.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
 }
 
-.comment-body {
-	margin: 0 0 1.25em;
-	padding-top: 0;
-	padding-right: 0;
-	padding-bottom: 0;
-	padding-left: 10px;
+#back2Top:hover {
+    background-color: #ddddff;
+    color: #000000;
 }
 
-.comment-body p {
-	margin: 0 0 .5em;
-}
-
-.comment-footer {
-	margin: 0 0 .5em;
-	padding-top: 0;
-	padding-right: 0;
-	padding-bottom: .75em;
-	padding-left: 20px;
-}
-
-.comment-footer a:link {
-	color: #333;
-}
-
-.deleted-comment {
-	font-style: italic;
-	color: gray;
-}
-
-.comment-form {
-	padding-left: 20px;
-	padding-right: 5px;
-}
-
-#comments .comment-form h4 {
-	padding-left: 0px;
-}
-
-.comment { list-style-type:none; }
-
-/* hide screen-reader-text */
+/* Accessibility Helper */
 .screen-reader-text {
     border: 0;
     clip: rect(1px, 1px, 1px, 1px);
@@ -649,4 +931,87 @@ blockquote {
     position: absolute !important;
     width: 1px !important;
     word-wrap: normal !important;
+}
+
+/* Responsive (Single Column Stack on Narrow Screens)
+----------------------------------------------- */
+@media (max-width: 768px) {
+    #outer-wrapper {
+        padding: 10px 8px 18px;
+    }
+
+    #header-wrapper {
+        padding: 10px 12px;
+    }
+
+    #header h1 {
+        padding: 4px 6px 0;
+        font-size: 165%;
+    }
+
+    #header .description {
+        padding: 4px 6px;
+    }
+
+    #content-wrapper {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        margin: 12px 0;
+    }
+
+    #main-wrapper {
+        padding: 8px 0 10px;
+    }
+
+    .post {
+        margin: 0.3em 0 20px;
+        padding: 0 8px;
+    }
+
+    h3.post-header-h3 {
+        padding: 5px 10px 5px 24px;
+        font-size: 125%;
+    }
+
+    h3.post-header-h3::before {
+        left: 8px;
+    }
+
+    .post-body {
+        padding: 10px 10px 6px 12px;
+    }
+
+    .post-footer {
+        padding: 5px 10px 5px 12px;
+    }
+
+    #comments {
+        margin: -20px 8px 10px;
+    }
+
+    #comments h4 {
+        padding: 0 10px 4px 12px;
+    }
+
+    #comments .comments-block {
+        margin: 0 10px 10px;
+    }
+
+    .comment-footer {
+        padding: 4px 10px;
+    }
+
+    .comment-form-row {
+        grid-template-columns: 1fr;
+        gap: 3px;
+    }
+
+    .comment-input {
+        max-width: 100%;
+    }
+
+    #back2Top {
+        right: 14px;
+        bottom: 18px;
+    }
 }
