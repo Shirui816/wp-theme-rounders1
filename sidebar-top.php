@@ -1,6 +1,5 @@
-<div id='sidebartop' class='sidebar'>
-<?php if (is_active_sidebar('sidebartop')): ?>
-	<?php dynamic_sidebar('sidebartop'); ?>
+<?php if ( is_active_sidebar( 'sidebartop' ) ) : ?>
+    <div id="sidebartop-widgets" class="sidebar">
+        <?php dynamic_sidebar( 'sidebartop' ); ?>
+    </div>
 <?php endif; ?>
-</div>
-
