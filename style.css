@@ -1015,3 +1015,78 @@ a.comment-edit-link::before {
         bottom: 18px;
     }
 }
+
+/* Rounders Collapsible Archive Tree
+----------------------------------------------- */
+.rounders-archive {
+    margin-top: 0.45em;
+}
+
+.rounders-archive details {
+    margin: 0;
+}
+
+.rounders-archive summary {
+    position: relative;
+    list-style: none;
+    cursor: pointer;
+    padding: 2px 0 3px 16px;
+    border-bottom: 1px dotted var(--dotted-border);
+    line-height: 1.45;
+    user-select: none;
+}
+
+.rounders-archive summary::-webkit-details-marker {
+    display: none;
+}
+
+.rounders-archive summary::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 0.48em;
+    width: 9px;
+    height: 9px;
+    background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 1.5L7.5 5 3 8.5z' fill='%23335577'/%3E%3C/svg%3E");
+    transition: transform 0.15s ease;
+}
+
+.rounders-archive details[open] > summary::before {
+    transform: rotate(90deg);
+}
+
+.rounders-archive .archive-count {
+    color: #666666;
+    font-size: 90%;
+}
+
+.sidebar .rounders-archive ul.archive-months {
+    margin: 2px 0 6px 12px;
+    padding: 0;
+}
+
+.sidebar .rounders-archive ul.archive-months > li.archive-month-item {
+    padding: 0;
+    margin: 0;
+    border-bottom: none;
+}
+
+.sidebar .rounders-archive ul.archive-months > li.archive-month-item::before {
+    content: none;
+}
+
+/* 仅展开到月份（不显示文章列表）时的单行样式 */
+.sidebar .rounders-archive ul.archive-months > li.archive-month-item > a {
+    display: inline-block;
+    padding: 2px 0 3px 12px;
+}
+
+.sidebar .rounders-archive ul.archive-posts {
+    margin: 2px 0 6px 14px;
+    padding: 0;
+}
+
+.sidebar .rounders-archive ul.archive-posts li {
+    font-size: 94%;
+    padding: 2px 0 3px 13px;
+}
