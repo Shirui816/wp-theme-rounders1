@@ -1,56 +1,58 @@
 <?php
+/**
+ * Rounders Theme Functions
+ */
 
-function custom_theme_assets() {
-	wp_enqueue_style( 'style', get_stylesheet_uri() );
+function rounders_theme_setup() {
+    add_theme_support( 'title-tag' );
+    add_theme_support( 'automatic-feed-links' );
 }
+add_action( 'after_setup_theme', 'rounders_theme_setup' );
 
-add_action( 'wp_enqueue_scripts', 'custom_theme_assets' );
-?>
+function rounders_enqueue_assets() {
+    wp_enqueue_style( 'rounders-style', get_stylesheet_uri(), array(), '2.0.0' );
+    wp_enqueue_style( 'prism-style', get_template_directory_uri() . '/assets/css/prism.css', array(), null );
+    wp_enqueue_script( 'prism-script', get_template_directory_uri() . '/assets/js/prism.js', array(), null, true );
+}
+add_action( 'wp_enqueue_scripts', 'rounders_enqueue_assets' );
 
-<?php
-function register_sidebartop() {
+function rounders_register_sidebars() {
     register_sidebar(
-	    array(
-		    'id'	=> 'sidebartop',
-		    'name'	=> __( 'Primary Sidebar' ),
-		    'description'=> __( 'xxx'),
-		    'before_widget'=> '<div id="%1$s" class="widget %2$s">',
-		    'after_widget'=> '</div>',
-		    'before_title'=> '<h3 class="sidebar">',
-		    'after_title' => '</h3>',
-	    )
+        array(
+            'id'            => 'sidebartop',
+            'name'          => __( 'Primary Sidebar' ),
+            'description'   => __( 'Top colored sidebar area.' ),
+            'before_widget' => '<div id="%1$s" class="widget %2$s">',
+            'after_widget'  => '</div>',
+            'before_title'  => '<h3 class="sidebar-title">',
+            'after_title'   => '</h3>',
+        )
     );
-}
-add_action( 'widgets_init', 'register_sidebartop' );
-?>
 
-<?php
-function register_sidebarbot() {
-    /* Register the 'primary' sidebar. */
     register_sidebar(
         array(
             'id'            => 'sidebarbottom',
             'name'          => __( 'Secondary Sidebar' ),
-            'description'   => __( 'A short description of the sidebar.' ),
+            'description'   => __( 'Main white sidebar area.' ),
             'before_widget' => '<div id="%1$s" class="widget %2$s">',
             'after_widget'  => '</div>',
-            'before_title'  => '<h3 class="sidebar">',
+            'before_title'  => '<h3 class="sidebar-title">',
             'after_title'   => '</h3>',
         )
     );
 }
-add_action( 'widgets_init', 'register_sidebarbot' );
-?>
+add_action( 'widgets_init', 'rounders_register_sidebars' );
 
-<?php
-add_filter( 'comment_form_default_fields', 'wc_comment_form_change_cookies' );
-function wc_comment_form_change_cookies( $fields ) {
-	$commenter = wp_get_current_commenter();
+function rounders_comment_form_cookies( $fields ) {
+    $commenter = wp_get_current_commenter();
+    $consent   = empty( $commenter['comment_author_email'] ) ? '' : ' checked="checked"';
 
-	$consent   = empty( $commenter['comment_author_email'] ) ? '' : ' checked="checked"';
+    $fields['cookies'] = '<p class="comment-form-cookies-consent">'
+        . '<label for="wp-comment-cookies-consent">'
+        . '<input id="wp-comment-cookies-consent" name="wp-comment-cookies-consent" type="checkbox" value="yes"' . $consent . ' /> '
+        . esc_html__( 'Remember me in this browser.', 'rounders1' )
+        . '</label></p>';
 
-	$fields['cookies'] = '<p class="comment-form-cookies-consent form-check"><input class="form-check-input" id="wp-comment-cookies-consent" name="wp-comment-cookies-consent" type="checkbox" value="yes"' . $consent . ' />' .
-					 '<label class="form-check-label" for="wp-comment-cookies-consent">'.__('Remember me in this browser.', 'textdomain').'</label></p>';
-	return $fields;
+    return $fields;
 }
-?>
+add_filter( 'comment_form_default_fields', 'rounders_comment_form_cookies' );
